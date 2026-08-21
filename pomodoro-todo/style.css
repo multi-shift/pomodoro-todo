@@ -1,0 +1,238 @@
+:root {
+  --bg: #fdf6f0;
+  --card: #ffffff;
+  --text: #2d2a26;
+  --muted: #8a8377;
+  --accent: #e8604c;
+  --accent-dark: #c94a38;
+  --border: #eee0d5;
+  --short: #4c9be8;
+  --long: #6dbf6a;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Hiragino Sans", "Yu Gothic", "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.app {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+header h1 {
+  text-align: center;
+  font-size: 1.6rem;
+  margin: 0 0 4px;
+}
+
+.timer-card, .todo-card {
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.mode-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 8px 4px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mode-btn.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.mode-btn:nth-child(2).active { background: var(--short); border-color: var(--short); }
+.mode-btn:nth-child(3).active { background: var(--long); border-color: var(--long); }
+
+.timer-display {
+  text-align: center;
+  font-size: 3.4rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin: 12px 0 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.timer-controls button {
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: var(--text);
+  transition: opacity 0.15s ease;
+}
+
+.timer-controls button.primary {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.timer-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.session-info {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.todo-card h2 {
+  margin: 0 0 14px;
+  font-size: 1.1rem;
+}
+
+#todoForm {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+#todoInput {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  outline: none;
+}
+
+#todoInput:focus {
+  border-color: var(--accent);
+}
+
+#todoForm button {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+#todoList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+#todoList li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+#todoList li.done .todo-text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+#todoList .todo-text {
+  flex: 1;
+  font-size: 0.92rem;
+  word-break: break-word;
+}
+
+#todoList input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+#todoList .delete-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 2px 6px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+#todoList .delete-btn:hover {
+  color: var(--accent-dark);
+  background: #fbe4df;
+}
+
+.todo-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.todo-footer button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 0.8rem;
+}
+
+.todo-footer button:hover {
+  color: var(--accent-dark);
+}
+
+.timer-display.pulsing {
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}

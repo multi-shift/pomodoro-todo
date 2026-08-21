@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ポモドーロ TODO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🍅 ポモドーロ TODO</h1>
+    </header>
+
+    <section class="timer-card">
+      <div class="mode-tabs">
+        <button class="mode-btn active" data-mode="focus">集中 25:00</button>
+        <button class="mode-btn" data-mode="short">小休憩 5:00</button>
+        <button class="mode-btn" data-mode="long">長休憩 15:00</button>
+      </div>
+
+      <div class="timer-display" id="timerDisplay">25:00</div>
+
+      <div class="timer-controls">
+        <button id="startBtn" class="primary">開始</button>
+        <button id="pauseBtn" disabled>一時停止</button>
+        <button id="resetBtn">リセット</button>
+      </div>
+
+      <div class="session-info">
+        完了したポモドーロ: <span id="sessionCount">0</span>
+      </div>
+    </section>
+
+    <section class="todo-card">
+      <h2>やることリスト</h2>
+      <form id="todoForm">
+        <input type="text" id="todoInput" placeholder="タスクを入力…" autocomplete="off" required>
+        <button type="submit">追加</button>
+      </form>
+      <ul id="todoList"></ul>
+      <div class="todo-footer">
+        <span id="remainingCount">0 件残り</span>
+        <button id="clearCompleted">完了済みを削除</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
